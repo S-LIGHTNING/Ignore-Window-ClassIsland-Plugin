@@ -1,0 +1,22 @@
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using Windows.Win32.Foundation;
+
+namespace IgnoreWindow.Platforms.Windows;
+
+public static class NativeHelpers
+{
+    public static unsafe PWSTR BuildPWSTR(int bufferSize, out nint ptr)
+    {
+        ptr = Marshal.AllocHGlobal(bufferSize * sizeof(char));
+        return new PWSTR((char*)ptr.ToPointer());
+    }
+
+    public static void ThrowIfUnSuccess(int result)
+    {
+        if (result != 0)
+        {
+            throw new Win32Exception(result);
+        }
+    }
+}

@@ -1,0 +1,69 @@
+<ci:SettingsPageBase
+    x:Class="IgnoreWindow.Views.SettingPages.MainSettingsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:IgnoreWindow.Views.SettingPages"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    mc:Ignorable="d"
+    Design.Width="960" Design.Height="500"
+>
+    <ci:SettingsPageBase.Resources>
+        <ci:RulesetControl x:Key="RulesetControl" Classes="in-drawer"/>
+    </ci:SettingsPageBase.Resources>
+    <ScrollViewer>
+        <StackPanel Classes="settings-container">
+            <ItemsControl Margin="0 0 0 8"></ItemsControl>
+            <controls:SettingsExpander
+                Header="启用窗口忽略"
+                Description="让规则集判断前台窗口信息时跳过被忽略的窗口，并把从顶到底第一个未被忽略的窗口当作前台窗口&#xA;忽略规则中前台窗口即为要判断是否忽略的窗口，如果规则成立，则忽略掉这一窗口"
+                IconSource="{ci:FluentIconSource &#xF4AB;}"
+            >
+                <controls:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            HorizontalAlignment="Left"
+                            Click="IgnoreWindowRuleset_OnClick"
+                            IsVisible="{Binding Settings.EnableWindowIgnore}"
+                        >
+                            <ci:IconText Glyph="&#xF17E;" Text="编辑忽略规则…" />
+                        </Button>
+                        <ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding Settings.EnableWindowIgnore}" />
+                    </StackPanel>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+            <controls:SettingsExpander
+                Header="启用窗口捕获"
+                Description="指定固定了屏幕内容的窗口，让规则集判断前台窗口信息时检测被固定下来的窗口"
+                IconSource="{ci:FluentIconSource &#xF4AF;}"
+                IsVisible="False"
+            >
+                <controls:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            HorizontalAlignment="Left"
+                            Click="CaptureWindowRuleset_OnClick"
+                            IsVisible="{Binding Settings.EnableWindowCapture}"
+                        >
+                            <ci:IconText Glyph="&#xF17E;" Text="编辑捕获规则…" />
+                        </Button>
+                        <ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding Settings.EnableWindowCapture}" />
+                    </StackPanel>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+            <controls:SettingsExpander
+                Header="保存规则集"
+                Description="由于技术限制，修改规则集后要点击保存才能保存"
+                IconSource="{ci:FluentIconSource &#xEEB5;}"
+            >
+                <controls:SettingsExpander.Footer>
+                    <Button HorizontalAlignment="Left" Click="SaveRuleset_OnClick">
+                        <ci:IconText Glyph="&#xEEB5;" Text="保存" />
+                    </Button>
+                </controls:SettingsExpander.Footer>
+            </controls:SettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>
