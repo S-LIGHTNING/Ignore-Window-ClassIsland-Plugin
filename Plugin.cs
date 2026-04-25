@@ -5,6 +5,7 @@ using ClassIsland.Core.Extensions.Registry;
 using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
+using HarmonyLib;
 using IgnoreWindow.Models;
 using IgnoreWindow.Platforms.Windows.Services;
 using IgnoreWindow.Services;
@@ -26,6 +27,9 @@ public class Plugin : PluginBase
         {
             Global.SaveSettings();
         };
+
+        var harmony = new Harmony("SLIGHTNING.ignorewindow");
+        harmony.PatchAll();
 
         services.AddSingleton<IWindowPlatformService, WindowPlatformService>();
         services.AddSingleton<WindowIgnoreService>();

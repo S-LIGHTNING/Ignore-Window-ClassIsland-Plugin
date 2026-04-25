@@ -10,9 +10,10 @@ public static class Global
 {
     public static string? ConfigPath;
     public static Settings? Settings;
+    public static event EventHandler? SettingsSaved;
     public static void SaveSettings()
     {
         ConfigureFileHelper.SaveConfig(ConfigPath!, Settings);
-        IAppHost.GetService<IRulesetService>().NotifyStatusChanged();
+        SettingsSaved?.Invoke(null, EventArgs.Empty);
     }
 }

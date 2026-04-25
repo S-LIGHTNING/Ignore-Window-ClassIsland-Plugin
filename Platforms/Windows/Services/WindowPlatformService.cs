@@ -12,6 +12,7 @@ using ClassIsland.Platforms.Abstraction.Models;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
 using IgnoreWindow.Abstractions.Services;
+using ClassIsland.Platforms.Abstraction;
 
 namespace IgnoreWindow.Platforms.Windows.Services;
 
@@ -254,7 +255,7 @@ public class WindowPlatformService : IWindowPlatformService, IDisposable
 
     public bool IsForegroundWindowFullscreen(Screen screen)
     {
-        var win = (HWND)ForegroundWindowHandle;
+        var win = (HWND)PlatformServices.WindowPlatformService.ForegroundWindowHandle;
         if (win == HWND.Null || new HandleRef(null, win).Handle == IntPtr.Zero)
         {
             return false;
@@ -280,7 +281,7 @@ public class WindowPlatformService : IWindowPlatformService, IDisposable
 
     public bool IsForegroundWindowMaximized(Screen screen)
     {
-        var win = (HWND)ForegroundWindowHandle;
+        var win = (HWND)PlatformServices.WindowPlatformService.ForegroundWindowHandle;
         if (win == HWND.Null || new HandleRef(null, win).Handle == IntPtr.Zero)
         {
             return false;
